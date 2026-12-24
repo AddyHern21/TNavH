@@ -8,7 +8,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    min-height: 100dvh;
     background-image: linear-gradient(rgba(12, 10, 32, 0.55), rgba(12, 10, 32, 0.72)), url("fondo_nieve.png");
     background-size: cover;
     background-position: center;
@@ -233,9 +233,8 @@ body {
     inset: 0;
     background-color: rgba(10, 8, 24, 0.82);
     z-index: 100;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    padding: 16px;
+    overflow-y: auto; /* Permite desplazarse si no cabe */
 }
 
 .modal.abierto {
@@ -258,6 +257,7 @@ body {
     );
     background-size: 40px 40px;
     animation: popRetro 0.35s steps(5), moverCaramelo 1.8s linear infinite;
+    margin: auto;
 }
 
 @keyframes moverCaramelo {
@@ -272,7 +272,7 @@ body {
 
 .modal-contenido {
     position: relative;
-    background: #fcfaf8;
+    background: #fff9e6;
     border: 4px solid #221c35;
     padding: 40px 36px 32px;
     color: #221c35;
@@ -462,21 +462,25 @@ p {
 
 /* Adaptación para celulares */
 @media (max-width: 700px) {
+    .caramelo {
+        padding: 10px;
+    }
+
     .modal-contenido {
         flex-direction: column;
         text-align: center;
-        padding: 44px 20px 24px;
-        gap: 20px;
+        padding: 36px 16px 16px;
+        gap: 12px;
     }
 
     .marco-foto.film-35mm {
-        width: 100%;
-        max-width: none;
+        width: 85%;
+        max-width: 240px;
         flex: none;
     }
 
     .marco-foto.film-35mm .imagen {
-        max-height: 240px;
+        max-height: 185px;
     }
 
     .texto-modal {
@@ -485,7 +489,19 @@ p {
         padding-right: 0;
     }
 
+    h1 {
+        font-size: 1.15rem;
+        margin: 0 0 10px;
+    }
+
+    p {
+        font-size: 1.35rem;
+        line-height: 1.2;
+    }
+
     .imagenkir {
+        width: 56px;
+        margin-top: 10px;
         align-self: center;
     }
 }
